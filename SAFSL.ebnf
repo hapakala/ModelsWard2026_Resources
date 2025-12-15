@@ -1,0 +1,162 @@
+(* ========================= *)
+(* Speciifcation Decleration *)
+(* ========================= *)
+
+Specification         ::= SPECIFICIATION Identifier LBRACE InitDecl ProcessDecl+ RBRACE ;
+InitDecl              ::= INIT LBRACE InitStmt+ RBRACE ;
+InitStmt              ::= INITKeyWord LBRACK StringLiteral SEMI ;
+                          | TerminalListDecl ;
+                          ;
+TerminalListDecl      ::= TERMINAL EQUAL LBRACK IdentifierList LBRACK SEMI ;
+
+(* ========================= *)
+(* INIT KEYWORDS             *)
+(* ========================= *)
+
+SPECIFICIATION        ::=  "Specification"
+INIT                  ::=  "Init"
+INITKeyWord           ::=  REPOSITORY | SUBMODEL | RANGE | PROPERTY | SMC
+REPOSITORY            ::=  "Repository"
+SUBMODEL              ::=  "Submodel"
+RANGE                 ::=  "Range"
+PROPERTY              ::=  "Property"
+SMC                   ::=  "SMC"
+TERMINAL              ::=  "Init"
+
+
+(* ========================= *)
+(* Process Decleration       *)
+(* ========================= *)
+
+ProcessSpec           ::= PROCESS Identifier RBRACE IntefaceDecl BodyDecl EvolutionDecl RBRACE ;
+
+(* ========================= *)
+(* Interface Decl            *)
+(* ========================= *)
+
+InterfaceSpec         ::= INTERFACE RBRACE InterfaceStmt+ RBRACE ;
+InterfaceStmt         ::= TerminalnPortDecl
+                          | PredicateDecl
+                          ;
+TerminalnPortDecl     ::= TERMNPORT Direction Identifier SEMI ;
+TERMNPORT             ::= TERMINAL | PORT ;
+DIRECTION             ::= INPUT | OUTPUT ;
+PredicateDecl         ::= PREDICATE Identifier "->" Identifier RBRACE Expression RBRACE SEMI ;
+(* ========================= *)
+(* Interface KEYWORDS        *)
+(* ========================= *)
+PROCESS               ::= "Process" ;
+INTERFACE             ::= "Interface" ;
+PORT                  ::= "Port" ;
+PREDICATE             ::= "Predicate" ;
+INPUT                 ::= "Input" ;
+OUTPUT                ::= "Output" ;
+
+
+(* ========================= *)
+(* Body Decleration          *)
+(* ========================= *)
+
+BodySpec              ::= BODY RBRACE BodyStmt? RBRACE ;
+BodyStmt              ::= Comment | Statement+ ;
+Statement             ::= EXPR;
+
+EXPR                  ::= EXPR ;
+                          | OperatorExpr ;
+                          | IFEXPR ;      
+                          | FOREACHEXPR ,
+IFEXPR                ::= IF LPAREN EXPR RPAREN LBRACE EXPR LBRACE ;
+FOREACHEXPR           ::= Identifier DOT LPAREN RPAREN ;
+OperatorExpr          ::= Identifier DOT LPAREN OperatorMethod RPAREN ;
+OperatorMethod        ::= AOperatorMethod | ROperatorMethod | AirOperatorMethod ;
+AOperatorMethod       ::= ASSIGN | ASSIGNS 
+ROperatorMethod       ::= EQUAL | EQUALS | LESS ;
+                         | LESSS | LESSE | GREAT | GREATS | GREATS;
+                         | GREATE | GREATES
+AirOperatorMethod     ::= ADD | ADDS | SUB | SUBS | MUL | MULS | DIV | DIVS ;
+
+(* ========================= *)
+(* BODY KEYWORDS             *)
+(* ========================= *)
+IF                    ::= "if" ;
+ELSE                  ::= "else" ;
+ELIF                  ::= "elif" ;  
+FOREACH               ::= "foreach" ;
+LOGIALAND             ::= "&&" ;
+LOGICALOR             ::= "||" ;
+ASSIGN                ::= "assign" ;
+ASSIGNS               ::= "assignS" ;
+EQUAL                 ::= "equal" ;
+EQUALS                ::= "equalS" ;
+LESS                  ::= "less" ;
+LESSS                 ::= "lessS" ;
+LESSE                 ::= "lessE" ;
+GREAT                 ::= "great" ;
+GREATS                ::= "greatS" ;
+GREATE                ::= "greatE" ;
+GREATES               ::= "greatES" ;
+ADD                   ::= "add" ; 
+ADDS                  ::= "addS" ;
+SUB                   ::= "sub" ;
+SUBS                  ::= "subS" ;
+MUL                   ::= "mul" ;
+MULS                  ::= "mulS" ;
+DIV                   ::= "div" ;
+DIVS                  ::= "divS" ;
+
+(* ========================= *)
+(* Evolution Spec            *)
+(* ========================= *)
+
+EvolutionSpec         ::= "EVOLUTION" RBRACE EvolutionStmt+ RBRACE ;
+
+EvolutionStmt         ::=  AssumeStmt
+                           | DifferentialEq
+                           | DomainStmt
+                           | GuaranteeStmt
+                           ;
+
+AssumeStmt            ::= "Assume" Expression SEMI ;
+DifferentialEq        ::= Identifier "_dot" EQUAL Expression SEMI ;
+DomainStmt            ::= Identifier EQUAL Expression SEMI ;
+GuaranteeStmt         ::= "Gurantee" Expression SEMI ;
+
+
+(* ========================= *)
+(* Evolution KEYWORDS             *)
+(* ========================= *)
+
+
+(* ========================= *)
+(* Expressions               *)
+(* ========================= *)
+
+
+
+LBRACE                ::= "{" ;
+RBRACE                ::= "}" ;
+LBRACK                ::= "[" ;
+RBRACK                ::= "]" ;
+LPAREN                ::= "(" ;
+RPAREN                ::= ")" ;
+SEMI                  ::= ";" ;
+COMMA                 ::= "," ;
+DOT                   ::= "." ;
+COLON                 ::= ":" ;
+EQUAL                 ::= "=" ; 
+
+
+QualifiedName        ::= Identifier ("." Identifier)+ ;
+IdentifierList       ::= Identifier ("," Identifier)* ;
+Identifier           ::= Letter (Letter | Digit | "_")* ;
+
+StringLiteral        ::= "\"" Character* "\"" ;
+
+Number               ::= Digit+ | Digit+ "." Digit+ ;
+
+Letter               ::= "A"…"Z" | "a"…"z" ;
+Digit                ::= "0"…"9" ;
+Character            ::= ? any character except " ? ;
+
+Comment              ::= "#" Character* ;
+
